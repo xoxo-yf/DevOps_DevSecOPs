@@ -1,0 +1,17 @@
+services:
+  web:
+    build: .
+    container_name: esti_web_app
+    ports:
+      - "8000:8000"
+    restart: always
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0
+    container_name: esti_keycloak
+    command: start-dev
+    environment:
+      KEYCLOAK_ADMIN: ${KEYCLOAK_ADMIN:-admin}
+      KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-admin_temp_change_me}
+    ports:
+      - "8080:8080"
