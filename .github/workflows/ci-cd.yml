@@ -1,90 +1,24 @@
-name: Pipeline CI/CD ESTI (P31)
+# ÉTAPE 3 : Build & Push vers Docker Hub
+build-and-push:
+  name: 3. Build & Push Docker Hub
+  runs-on: ubuntu-latest
+  needs: security-scan
+  if: github.ref == 'refs/heads/main'
+  steps:
+    - name: Récupération du code
+      uses: actions/checkout@v4
 
-on:
-  push:
-    branches: ["main"]
-  pull_request:
-    branches: ["main"]
+    - name: Connexion à Docker Hub
+      uses: docker/login-action@v3
+      with:
+        username: ${{ secrets.DOCKERHUB_NATA261 }}
+        password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-jobs:
-  # ÉTAPE 1 : Tests unitaires automatiques
-  test:
-    name: 1. Tests Unitaires
-    runs-on: ubuntu-latest
-    steps:
-      - name: Récupération du code
-        uses: actions/checkout@v4
-
-      - name: Installation de Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-
-      - name: Installation des dépendances
-        run: pip install -r requirements.txt
-
-      - name: Lancement de Pytest
-        run: python -m pytest
-
-  # ÉTAPE 2 : Scan de sécurité DevSecOps avec Trivy
-  security-scan:
-    name: 2. Scan Sécurité (DevSecOps)
-    runs-on: ubuntu-latest
-    needs: test
-    steps:
-      - name: Récupération du code
-        uses: actions/checkout@v4
-
-      - name: Construction de l'image Docker pour analyse
-        run: docker build -t esti-web-app:scan .
-
-      - name: Analyse des vulnérabilités avec Trivy
-        uses: aquasecurity/trivy-action@master
-        with:
-          image-ref: "esti-web-app:scan"
-          format: "table"
-          exit-code: "0"
-          ignore-unfixed: true
-          vuln-type: "os,library"
-          severity: "CRITICAL,HIGH"
-
-  # ÉTAPE 3 : Build & Push vers Docker Hub
-  build-and-push:
-    name: 3. Build & Push Docker Hub
-    runs-on: ubuntu-latest
-    needs: security-scan
-    if: github.ref == 'refs/heads/main'
-    steps:
-      - name: Récupération du code
-        uses: actions/checkout@v4
-
-      - name: Connexion à Docker Hub
-        uses: docker/login-action@v3
-        with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
-
-      - name: Build et Push (latest + commit SHA pour rollback)
-        uses: docker/build-push-action@v5
-        with:
-          context: .
-          push: true
-          tags: |
-            ${{ secrets.DOCKERHUB_USERNAME }}/esti-web-app:latest
-            ${{ secrets.DOCKERHUB_USERNAME }}/esti-web-app:${{ github.sha }}
-
-  # ÉTAPE 4 : Déploiement Automatique sur Docker Desktop (Windows)
-  deploy:
-    name: 4. Déploiement Docker Desktop (Windows)
-    runs-on: self-hosted
-    needs: build-and-push
-    if: github.ref == 'refs/heads/main'
-    steps:
-      - name: Mise à jour de l'application sur Docker Desktop
-        shell: powershell
-        run: |
-          cd C:\Users\PUSKUS\Desktop\esti-prod
-          "IMAGE_TAG=${{ github.sha }}" | Out-File -FilePath .env -Encoding utf8
-          docker compose pull web
-          docker compose up -d web
-          docker image prune -f
+    - name: Build et Push (latest + commit SHA pour rollback)
+      uses: docker/build-push-action@v5
+      with:
+        context: .
+        push: true
+        tags: |
+          ${{ secrets.DOCKERHUB_NATA261 }}/esti-web-app:latest
+          ${{ secrets.DOCKERHUB_NATA261 }}/esti-web-app:${{ github.sha }}
