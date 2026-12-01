@@ -24,7 +24,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Lancement de Pytest
-        run: pytest
+        run: python -m pytest
 
   # ÉTAPE 2 : Scan de sécurité DevSecOps avec Trivy
   security-scan:
