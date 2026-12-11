@@ -1,5 +1,6 @@
 
 #  Projet DevOps & DevSecOps – Pipeline CI/CD (P31)
+[![Pipeline CI/CD (P31)](https://github.com/xoxo-yf/DevOps_DevSecOPs/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/xoxo-yf/DevOps_DevSecOPs/actions/workflows/ci-cd.yml)
 
 [![Pipeline CI/CD (P31)](https://github.com)](https://github.com)
 
