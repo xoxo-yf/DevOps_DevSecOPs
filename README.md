@@ -2,13 +2,6 @@
 #  Projet DevOps & DevSecOps – Pipeline CI/CD (P31)
 [![Pipeline CI/CD (P31)](https://github.com/xoxo-yf/DevOps_DevSecOPs/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/xoxo-yf/DevOps_DevSecOPs/actions/workflows/ci-cd.yml)
 
-[![Pipeline CI/CD (P31)](https://github.com)](https://github.com)
-
-1/ python -m venv venv
-2/venv\Scripts\activate
-3/pip install fastapi uvicorn pytest httpx
-
-
 
 Application web conteneurisée (**FastAPI** + **Keycloak IAM**) avec intégration continue, analyse de sécurité (**Trivy**) et déploiement automatique via **GitHub Actions** et **Docker Hub**.
 
