@@ -32,14 +32,14 @@ docker compose up --build -d
 
 ## Procédure de Rollback (Retour arrière en cas d'incident)
 
-Chaque image déployée est versionnée de manière unique grâce au hash SHA de son commit Git sur Docker Hub (`nata261/esti-web-app:<COMMIT_SHA>`).
+Chaque image déployée est versionnée de manière unique grâce au hash SHA de son commit Git sur Docker Hub (`nata261/web-app:<COMMIT_SHA>`).
 
 En cas d'anomalie détectée après une mise en ligne, suivez ces 4 étapes pour revenir instantanément à la version stable précédente :
 
 1. **Récupérer le hash du dernier commit stable** sur l'historique GitHub (ex: `c7e745...`).
 2. **Ouvrir le répertoire de production** sur le serveur cible :
    ```powershell
-   cd C:\Users\PUSKUS\Desktop\esti-prod
+   cd C:\Users\Desktop\prod
    ```
 3. **Basculer sur l'image précédente** (via le script `.\rollback.ps1 <COMMIT_SHA>` ou manuellement) :
    ```powershell
@@ -53,10 +53,9 @@ En cas d'anomalie détectée après une mise en ligne, suivez ces 4 étapes pour
 
 ## Livrables ( L2)
 
-- **Fiche de veille technologique** : _(Lien vers `/docs`)_
-- **Article tutoriel** : _(Lien vers LinkedIn / Dev.to)_
-- **Vidéo de démonstration** : _(Lien vers vidéo)_
-- **Contribution communautaire** : _(Lien vers GitHub)_
+- **Fiche de veille technologique** : _([Lien vers `/docs`](https://docs.google.com/document/d/1n-BO91sOPHbj9UChV-4G1Am7LHsvKJ_HyN1PdpKo0Gs/edit?tab=t.0))_
+- **Article tutoriel** : _([Lien vers / Dev.to](https://dev.to/xoxoyf/automatiser-et-securiser-le-deploiement-dune-api-fastapi-avec-github-actions-docker-et-trivy-2a6h))_
 
-Lancez l'agent :powershell
-./run.cmd
+- **Contribution communautaire** : _([Lien vers GitHub](https://github.com/xoxo-yf/DevOps_DevSecOPs))_
+
+
