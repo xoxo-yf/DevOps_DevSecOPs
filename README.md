@@ -1,6 +1,6 @@
-• Git (pour envoyer le code sur GitHub)
-• Python 3.10+
+
 • Docker Desktop (ou Docker Engine + Docker Compose sous Linux)
+[![Pipeline CI/CD (P31)](https://github.com/xoxo-yf/DevOps_DevSecOPs/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/xoxo-yf/DevOps_DevSecOPs/actions/workflows/ci-cd.yml)
 • VS Code
 
 1/ python -m venv venv
