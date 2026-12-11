@@ -23,7 +23,7 @@ Application web conteneurisée (**FastAPI** + **Keycloak IAM**) avec intégratio
 
 1. **Tests Unitaires** : Lancement de `pytest` pour valider le bon fonctionnement des endpoints.
 2. **Sécurité (DevSecOps)** : Scan des vulnérabilités OS et bibliothèques de l'image Docker via **Trivy**.
-3. **Build & Push** : Construction de l'image Docker et publication sur Docker Hub (`nata261/esti-web-app`) avec double tag (`latest` + `SHA` du commit).
+3. **Build & Push** : Construction de l'image Docker et publication sur Docker Hub (`nata261/web-app`) avec double tag (`latest` + `SHA` du commit).
 4. **Déploiement Continu** : Mise à jour automatique du conteneur de production sur le serveur cible via Docker Compose.
 
 ---
@@ -61,7 +61,7 @@ En cas d'anomalie détectée après une mise en ligne, suivez ces 4 étapes pour
 
 ---
 
-## Livrables (ESTI L2)
+## Livrables ( L2)
 
 - **Fiche de veille technologique** : _(Lien vers `/docs`)_
 - **Article tutoriel** : _(Lien vers LinkedIn / Dev.to)_

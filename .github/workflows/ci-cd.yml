@@ -1,4 +1,4 @@
-name: Pipeline CI/CD ESTI (P31)
+name: Pipeline CI/CD (P31)
 
 on:
   push:
@@ -36,12 +36,12 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Construction de l'image Docker pour analyse
-        run: docker build -t esti-web-app:scan .
+        run: docker build -t web-app:scan .
 
       - name: Analyse des vulnérabilités avec Trivy
         uses: aquasecurity/trivy-action@master
         with:
-          image-ref: "esti-web-app:scan"
+          image-ref: "web-app:scan"
           format: "table"
           exit-code: "0"
           ignore-unfixed: true
@@ -70,8 +70,8 @@ jobs:
           context: .
           push: true
           tags: |
-            ${{ secrets.DOCKERHUB_NATA261 }}/esti-web-app:latest
-            ${{ secrets.DOCKERHUB_NATA261 }}/esti-web-app:${{ github.sha }}
+            ${{ secrets.DOCKERHUB_NATA261 }}/web-app:latest
+            ${{ secrets.DOCKERHUB_NATA261 }}/web-app:${{ github.sha }}
 
   # ÉTAPE 4 : Déploiement Automatique sur Docker Desktop (Windows)
   deploy:
