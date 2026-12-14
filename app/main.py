@@ -8,7 +8,7 @@ app = FastAPI(
 
 @app.get("/")
 def read_root():
-    return {"status": "online", "message": "Déploiement CI/CD automatisé operationnel !"}
+    return {"status": "online", "message": "TEST!"}
 
 @app.get("/health")
 def health_check():

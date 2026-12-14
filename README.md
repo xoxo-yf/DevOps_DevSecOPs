@@ -1,7 +1,17 @@
+• Git (pour envoyer le code sur GitHub)
+• Python 3.10+
+• Docker Desktop (ou Docker Engine + Docker Compose sous Linux)
+• VS Code
 
-#  Projet DevOps & DevSecOps – Pipeline CI/CD (P31)
-[![Pipeline CI/CD (P31)](https://github.com/xoxo-yf/DevOps_DevSecOPs/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/xoxo-yf/DevOps_DevSecOPs/actions/workflows/ci-cd.yml)
+1/ python -m venv venv
+2/venv\Scripts\activate
+3/pip install fastapi uvicorn pytest httpx
 
+# Projet DevOps & DevSecOps – Pipeline CI/CD (P31)
+
+![Pipeline CI/CD](https://github.com)
+![Docker](https://shields.io)
+![FastAPI](https://shields.io)
 
 Application web conteneurisée (**FastAPI** + **Keycloak IAM**) avec intégration continue, analyse de sécurité (**Trivy**) et déploiement automatique via **GitHub Actions** et **Docker Hub**.
 
@@ -32,7 +42,7 @@ docker compose up --build -d
 
 ## Procédure de Rollback (Retour arrière en cas d'incident)
 
-Chaque image déployée est versionnée de manière unique grâce au hash SHA de son commit Git sur Docker Hub (`nata261/esti-web-app:<COMMIT_SHA>`).
+Chaque image déployée est versionnée de manière unique grâce au hash SHA de son commit Git sur Docker Hub (`nata261/web-app:<COMMIT_SHA>`).
 
 En cas d'anomalie détectée après une mise en ligne, suivez ces 4 étapes pour revenir instantanément à la version stable précédente :
 
